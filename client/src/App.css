@@ -1,0 +1,459 @@
+/* From Uiverse.io by ShadowShahriar */ 
+button {
+ --border-radius: 10px;
+ --border-width: 4px;
+ appearance: none;
+ position: relative;
+ padding: 1em 2em;
+ border: 0;
+ background-color: #212121;
+ font-family: "Roboto", Arial, "Segoe UI", sans-serif;
+ font-size: 18px;
+ font-weight: 500;
+ color: #fff;
+ z-index: 2;
+}
+
+button::after {
+ --m-i: linear-gradient(#000, #000);
+ --m-o: content-box, padding-box;
+ content: "";
+ position: absolute;
+ left: 0;
+ top: 0;
+ width: 100%;
+ height: 100%;
+ padding: var(--border-width);
+ border-radius: var(--border-radius);
+ background-image: conic-gradient(
+		#488cfb,
+		#29dbbc,
+		#ddf505,
+		#ff9f0e,
+		#e440bb,
+		#655adc,
+		#488cfb
+	);
+ -webkit-mask-image: var(--m-i), var(--m-i);
+ mask-image: var(--m-i), var(--m-i);
+ -webkit-mask-origin: var(--m-o);
+ mask-origin: var(--m-o);
+ -webkit-mask-clip: var(--m-o);
+ mask-composite: exclude;
+ -webkit-mask-composite: destination-out;
+ filter: hue-rotate(0);
+ animation: rotate-hue linear 500ms infinite;
+ animation-play-state: paused;
+}
+
+button:hover::after {
+ animation-play-state: running;
+}
+
+@keyframes rotate-hue {
+ to {
+  filter: hue-rotate(1turn);
+ }
+}
+
+button,
+button::after {
+ box-sizing: border-box;
+}
+
+button:active {
+ --border-width: 5px;
+}
+
+
+/* From Uiverse.io by Dennyhml */ 
+.bubble {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 25px rgba (255, 255, 255, 0.25);
+  animation: animate_4010 8s ease-in-out infinite;
+}
+
+.bubble:nth-child(2) {
+  position: relative;
+  zoom: 0.45;
+  left: -10px;
+  top: -100px;
+  animation-delay: -4s;
+}
+
+.bubble:nth-child(3) {
+  position: relative;
+  zoom: 0.45;
+  right: -80px;
+  top: -300px;
+  animation-delay: -6s;
+}
+
+.bubble:nth-child(4) {
+  position: relative;
+  zoom: 0.35;
+  left: -120px;
+  bottom: -200px;
+  animation-delay: -3s;
+}
+
+.bubble:nth-child(5) {
+  position: relative;
+  zoom: 0.5;
+  left: 0px;
+  top: 200px;
+  animation-delay: -5s;
+}
+
+@keyframes animate_4010 {
+  0%,100% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 45px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  z-index: 10;
+  filter: blur(2px);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  z-index: 10;
+  filter: blur(2px);
+}
+
+.bubble span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.bubble span:nth-child(1) {
+  inset: 10px;
+  border-left: 15px solid #0fb4ff;
+  filter: blur(8px);
+}
+
+.bubble span:nth-child(2) {
+  inset: 10px;
+  border-right: 15px solid #ff4484;
+  filter: blur(8px);
+}
+
+.bubble span:nth-child(3) {
+  inset: 10px;
+  border-top: 15px solid #ffeb3b;
+  filter: blur(8px);
+}
+
+.bubble span:nth-child(4) {
+  inset: 30px;
+  border-left: 15px solid #ff4484;
+  filter: blur(12px);
+}
+
+.bubble span:nth-child(5) {
+  inset: 10px;
+  border-bottom: 10px solid #fff;
+  filter: blur(8px);
+  transform: rotate(330deg);
+}
+
+
+/* From Uiverse.io by JaydipPrajapati1910 */ 
+.card {
+  width: 800px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0px 15px;
+  background-color: red;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  position: relative;
+  cursor: pointer;
+  font-weight: 900;
+  transition-duration: .2s;
+  background: linear-gradient(0deg, #000, #272727);
+}
+
+.card:before, .card:after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #fb0094, #0000ff, #00ff00,#ffff00, #ff0000, #fb0094, 
+		#0000ff, #00ff00,#ffff00, #ff0000);
+  background-size: 400%;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  z-index: -1;
+  animation: steam 30s linear infinite;
+}
+
+@keyframes steam {
+  0% {
+    background-position: 0 0;
+  }
+
+  50% {
+    background-position: 400% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.card:after {
+  filter: blur(50px);
+}
+
+/* From Uiverse.io by Z4drus */ 
+/* .loader {
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  position: relative;
+}
+
+.loader svg {
+  width: 100%;
+  height: 100%;
+  animation: rotate-svg 2s linear infinite;
+  transform-origin: center center;
+}
+
+.loader-circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+} */
+
+.circle-1 {
+  stroke-dasharray: 251.3274; /* 2 * π * 40 */
+  stroke-dashoffset: 251.3274;
+  animation: dash-circle1 1.5s cubic-bezier(0.66, 0, 0.34, 1) infinite alternate;
+}
+
+.circle-2 {
+  stroke-dasharray: 188.4956; /* 2 * π * 30 */
+  stroke-dashoffset: 0;
+  animation: dash-circle2 1.5s cubic-bezier(0.66, 0, 0.34, 1) infinite alternate;
+}
+
+@keyframes rotate-svg {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash-circle1 {
+  0% {
+    stroke-dashoffset: 251.3274;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dash-circle2 {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 188.4956;
+  }
+}
+
+
+
+/* From Uiverse.io by Uncannypotato69 */ 
+.wrapper {
+  min-height: 3rem;
+  min-width: 14rem;
+  font-size: 2rem;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 0)
+  );
+  font-family: monospace;
+}
+
+.letter {
+  width: 1ch;
+  position: absolute;
+  top: 50%;
+  transform: translate(0px, -50%);
+  left: 100%;
+  animation: scroll 2.5s linear infinite, rainbow 2.5s infinite;
+}
+
+@keyframes scroll {
+  to {
+    left: -1ch;
+  }
+}
+
+@keyframes rainbow {
+  0% {
+    color: white;
+  }
+  10% {
+    color: #ff0000;
+  }
+  20% {
+    color: #ff8700;
+  }
+  30% {
+    color: #ffd300;
+  }
+  40% {
+    color: #deff0a;
+  }
+  50% {
+    color: #a1ff0a;
+  }
+  60% {
+    color: #0aff99;
+  }
+  70% {
+    color: #0aefff;
+  }
+  80% {
+    color: #147df5;
+  }
+  90% {
+    color: #580aff;
+  }
+  100% {
+    color: #be0aff;
+  }
+}
+
+.letter1 {
+  animation-delay: calc(2.5s / 10 * (10 - 1) * -1);
+}
+.letter2 {
+  animation-delay: calc(2.5s / 10 * (10 - 2) * -1);
+}
+.letter3 {
+  animation-delay: calc(2.5s / 10 * (10 - 3) * -1);
+}
+.letter4 {
+  animation-delay: calc(2.5s / 10 * (10 - 4) * -1);
+}
+.letter5 {
+  animation-delay: calc(2.5s / 10 * (10 - 5) * -1);
+}
+.letter6 {
+  animation-delay: calc(2.5s / 10 * (10 - 6) * -1);
+}
+.letter7 {
+  animation-delay: calc(2.5s / 10 * (10 - 7) * -1);
+}
+.letter8 {
+  animation-delay: calc(2.5s / 10 * (10 - 8) * -1);
+}
+.letter9 {
+  animation-delay: calc(2.5s / 10 * (10 - 9) * -1);
+}
+.letter10 {
+  animation-delay: calc(2.5s / 10 * (10 - 10) * -1);
+}
+
+
+
+
+/* From Uiverse.io by Gianluks90 */ 
+.loader {
+  height: 50px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.bar {
+  height: 5px;
+  width: 12px;
+  animation-duration: 0.45s;
+  animation-name: changeHeight;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.red {
+  background-color: #E50000;
+  box-shadow: 1px 1px 10px #E50000;
+  animation-delay: 0.10s;
+}
+
+.orange {
+  background-color: #FF8D00;
+  box-shadow: 1px 1px 10px #FF8D00;
+  animation-delay: 0.20s;
+}
+
+.yellow {
+  background-color: #FFEE00;
+  box-shadow: 1px 1px 10px #FFEE00;
+  animation-delay: 0.25s;
+}
+
+.green {
+  background-color: #008121;
+  box-shadow: 1px 1px 10px #008121;
+  animation-delay: 0.30s;
+}
+
+.blue {
+  background-color: #004CFF;
+  box-shadow: 1px 1px 10px #004CFF;
+  animation-delay: 0.35s;
+}
+
+.violet {
+  background-color: #760188;
+  box-shadow: 1px 1px 10px #760188;
+  animation-delay: 0.40s;
+}
+
+@keyframes changeHeight {
+  from {
+    height: 5px;
+  }
+
+  to {
+    height: 40px;
+  }
+}
