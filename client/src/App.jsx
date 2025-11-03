@@ -43,7 +43,11 @@ function App() {
 
     return (
         <>
-            <div className='flex items-center justify-center w-full mt-28'>
+
+ <img className="w-35 h-30 rounded mr-8" src={new URL("./assets/bambilogo.png", import.meta.url).href}/>
+
+
+            <div className='flex items-center justify-center w-full -mt-'>
 
               
 
@@ -94,7 +98,7 @@ function App() {
                     <div className='text-center text-lg m-12'>
                         <Markdown>{createdAnswer.buildAnswer.response}</Markdown>
 
-                         <button className="cursor-pointer btn mt-4" onClick={handleRefresh}>Ask Again</button>
+                         <button className="cursor-pointer btn mt-4" onClick={handleRefresh}>Ask Another ?</button>
                     </div>
                 </div>
             )}
