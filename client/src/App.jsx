@@ -1,118 +1,103 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import { useSelector, useDispatch } from "react-redux"
+import { answerAll, answerCreate } from "./redux/answerSlice.js"
+// import { answerCreate } from "./redux/answerSlice"
 import Markdown from "react-markdown"
 import "./App.css"
 
 function App() {
+    const dispatch = useDispatch()
+
+    const answerStatus = useSelector((state) => state.answers.status)
+    const createdAnswer = useSelector((state) => state.answers.answer)
+    const loading = useSelector((state) => state.answers.loading)
+
+    const modelOptions = ["gemma2", "mistral", "deepseek-r1"]
     const [prompt, setPrompt] = useState("")
     const [finalResponse, setFinalResponse] = useState("")
-    const [Aimodel, setModel] = useState("")
-
     const [showSuccess, setShowSuccess] = useState(false)
-    const [loading, setLoading] = useState(false)
+    const [answerForm, setAnswerForm] = useState({ model: "", prompt: "" })
+     const [refreshKey, setRefreshKey] = useState(0)
 
-    // useEffect(() => {
-    //   const getOllamaResponse = async () => {
-    //       const response = await axios.post(import.meta.env.VITE_OLLAMA_API_URL, { model: "gemma2", prompt: "Please tell me a joke"})
-    //       // console.log(response)
-    //       let responseText = ""
-    //       const responseLines = response.data.split("\n")
-    //       for (const d of responseLines) {
-    //         try {
-    //           const obj = JSON.parse(d)
-    //           responseText += obj.response
-    //           // console.log(obj)
-    //         }
-    //           catch (err) {
-    //             console.log("This llama won't hunt.")
-    //           }
-
-    //       }
-    //       console.log("responseText", responseText)
-    //   }
-    // getOllamaResponse()
-    // }, [])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        setPrompt("")
+        console.log("handleSUBMIT")
         setShowSuccess(true)
-        const response = await axios.post(import.meta.env.VITE_OLLAMA_API_URL, { model: Aimodel, prompt: prompt })
-        console.log(response, "MODEL", Aimodel)
-        let responseText = ""
-        const responseLines = response.data.split("\n")
-        for (const d of responseLines) {
-            try {
-                const obj = JSON.parse(d)
-                responseText += obj.response
-                // console.log(obj)
-            } catch (err) {
-                console.log("This llama won't hunt.")
-            }
-        }
-        console.log("responseText", responseText)
-        setShowSuccess(false)
-        setFinalResponse(responseText)
+
+        dispatch(answerCreate(answerForm))
+
+        console.log("dispatchCREATE")
+        // setAnswerForm()
+
+        
+
+        // setFinalResponse(response.data.buildAnswer.response)
+        // setShowSuccess(false)
     }
 
-    const handleModel = (m) => {
-        setModel(m)
-        console.log("model", m)
-    }
+      const handleRefresh = () => {
+    window.location.reload()
+  };
 
     return (
         <>
             <div className='flex items-center justify-center w-full mt-28'>
+
+              
+
                 <form onSubmit={handleSubmit} className='card bg-base-300 p-20 rounded-2xl'>
                     <div className='flex'>
-                        <select className='select w-1/2 max-w-xs' onChange={(e) => handleModel(e.target.value)}>
-                            <option>Pick ai model</option>
-                            <option value='gemma2'>Gemma2</option>
-                            <option value='gpt-oss'>GPT-oss</option>
-
-                            <option value='mistral'>Mistral</option>
-                            <option value='deepseek-r1'>Deepseek</option>
+                        <select className='select w-1/2 max-w-xs' onChange={(e) => setAnswerForm({ ...answerForm, model: e.target.value })}>
+                            <option >Pick ai model</option>
+                            {modelOptions.map((option, index) => (
+                                <>
+                                    <option key={index} value={option}>
+                                        {option}
+                                    </option>
+                                </>
+                            ))}
                         </select>
 
                         <input
                             type='text'
                             className='input input-bordered input-primary w-[800px] max-w-xs'
-                            value={prompt}
-                            onChange={(e) => setPrompt(e.target.value)}
+                            value={answerForm.prompt}
+                            onChange={(e) => setAnswerForm({ ...answerForm, prompt: e.target.value })}
                             id='prompt'
                             required
                         />
 
-                        <button type='submit' className='btn btn-secondary'>
+                        <button type='submit' disabled={loading} className='btn btn-secondary'>
                             Ask bambi
                         </button>
                     </div>
                 </form>
             </div>
 
-            {showSuccess && (
+            {answerStatus === "loading" && (
                 <div className='flex flex-col items-center justify-center mt-28'>
-                    <div class='loader'>
-                        <div class='red bar'></div>
-                        <div class='orange bar'></div>
-                        <div class='yellow bar'></div>
-                        <div class='green bar'></div>
-                        <div class='blue bar'></div>
-                        <div class='violet bar'></div>
+                    <div className='loader'>
+                        <div className='red bar'></div>
+                        <div className='orange bar'></div>
+                        <div className='yellow bar'></div>
+                        <div className='green bar'></div>
+                        <div className='blue bar'></div>
+                        <div className='violet bar'></div>
                     </div>
                 </div>
             )}
 
-            {finalResponse.length > 0 && (
+            {answerStatus === "succeeded" && (
                 <div className='flex justify-center bg-base-300 p-12 mt-38  overflow-y-auto'>
+                    <div className='text-center text-lg m-12'>
+                        <Markdown>{createdAnswer.buildAnswer.response}</Markdown>
 
-              
-                  <div className="text-center text-lg m-12">   
-                
-                    <Markdown>{finalResponse}</Markdown>
+                         <button className="cursor-pointer btn mt-4" onClick={handleRefresh}>Ask Again</button>
                     </div>
                 </div>
-            )} 
+            )}
         </>
     )
 }
