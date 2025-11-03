@@ -4,8 +4,8 @@ import axios from "axios"
 import "dotenv/config"
 
 const answerCreate = async (req, res) => {
-  const { prompt, model } = req.body
-  console.log("model & prompt:", model, prompt)
+  const { prompt, model, favorite } = req.body
+  console.log("model & prompt:", model, prompt, favorite)
 
  const response =  await axios.post(`${process.env.OLLAMA_API}`, { model: model, prompt: prompt })
 
@@ -26,6 +26,7 @@ console.log("responseText", responseText)
     prompt,
     model,
 response: responseText,
+favorite
   
   })
   console.log("buildAnswer", buildAnswer)

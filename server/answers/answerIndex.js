@@ -1,6 +1,6 @@
 import express from "express"
 import answerCreate from "./answerCreate.js"
-import answerFavorites from "./answerFavorites.js"
+import addFavorites from "./addFavorites.js"
 import answerGetAll from "./answerGetAll.js"
 
 const answerRouter = express.Router()
@@ -9,7 +9,7 @@ const answerRouter = express.Router()
 answerRouter.post("/", answerCreate)
 answerRouter.get("/", answerGetAll)
 
-answerRouter.put("/favs", answerFavorites)
+answerRouter.put("answers/:id/favorite", addFavorites)
 
 
 export default answerRouter

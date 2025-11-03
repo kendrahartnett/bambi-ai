@@ -1,25 +1,33 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import {useParams} from "react-router"
 import { useSelector, useDispatch } from "react-redux"
-import { answerAll, answerCreate } from "./redux/answerSlice.js"
-// import { answerCreate } from "./redux/answerSlice"
+import { answerAll, answerCreate, answerSaveFavorite } from "./redux/answerSlice.js"
 import Markdown from "react-markdown"
 import "./App.css"
 
 function App() {
     const dispatch = useDispatch()
 
+      const { id } = useParams();
     const answerStatus = useSelector((state) => state.answers.status)
     const createdAnswer = useSelector((state) => state.answers.answer)
     const loading = useSelector((state) => state.answers.loading)
 
-    const modelOptions = ["gemma2", "mistral", "deepseek-r1"]
-    const [prompt, setPrompt] = useState("")
-    const [finalResponse, setFinalResponse] = useState("")
+      const { answer } = useSelector((state) => state.answers);
+
+    const modelOptions = ["gemma2", "mistral", "deepseek-r1", "gpt-oss"]
+  
     const [showSuccess, setShowSuccess] = useState(false)
     const [answerForm, setAnswerForm] = useState({ model: "", prompt: "" })
-     const [refreshKey, setRefreshKey] = useState(0)
-
+    const [ openFavUpdate, setOpenFavUpdate] = useState(false)
+  
+    const [ update, setUpdate] = useState({
+      // model: answer.model,
+      // prompt: answer.prompt,
+      // response: answer.response,
+      // favorite: answer.favorite
+    })
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -40,6 +48,23 @@ function App() {
       const handleRefresh = () => {
     window.location.reload()
   };
+
+
+  const handleSaveFav = (e) => {
+    e.preventDefault()
+    console.log("HandleSAVEfav")
+    const updateFAV = {
+      id: id,
+      model: update.model,
+      prompt: update.prompt,
+      response: update.response,
+      favorite: true
+    }
+
+     console.log(updateFAV);
+
+    dispatch(answerSaveFavorite(updateFAV));
+  }
 
     return (
         <>
@@ -94,11 +119,30 @@ function App() {
             )}
 
             {answerStatus === "succeeded" && (
-                <div className='flex justify-center bg-base-300 p-12 mt-38  overflow-y-auto'>
-                    <div className='text-center text-lg m-12'>
-                        <Markdown>{createdAnswer.buildAnswer.response}</Markdown>
+                <div className='flex justify-center bg-base-300 p-12 mt-30 h-[440px] overflow-y-auto'>
+                    <div className='text-center text-lg m-1'>
+                        <Markdown>{createdAnswer.buildAnswer.response}</Markdown> 
+
+<div className="flex justify-end">
+                     <div className="w-1/4 flex justify-between mt-12">
+
+
+
+<button class="bookmarkBtn" onClick={handleSaveFav}>
+  <span class="IconContainer">
+    <svg viewBox="0 0 384 512" height="0.9em" class="icon">
+      <path
+        d="M0 48V487.7C0 501.1 10.9 512 24.3 512c5 0 9.9-1.5 14-4.4L192 400 345.7 507.6c4.1 2.9 9 4.4 14 4.4c13.4 0 24.3-10.9 24.3-24.3V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48z"
+      ></path>
+    </svg>
+  </span>
+  <p class="text">Save</p>
+</button>
+
 
                          <button className="cursor-pointer btn mt-4" onClick={handleRefresh}>Ask Another ?</button>
+                         
+                         </div></div>
                     </div>
                 </div>
             )}

@@ -15,7 +15,10 @@ const answerSchema = new Schema({
     type: String,
     default: "",
   },
-
+favorite: {
+  type: Boolean,
+  default: false
+},
 
 });
 
