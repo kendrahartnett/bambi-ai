@@ -3,17 +3,19 @@ import answerService from "./answerService.js";
 
 const initialState = {
 //   loading: false,
-//   answer: {
-//     prompt: "",
-//     model: "",
-//     response: "",
+  answer: {
+    prompt: "",
+    model: "",
+    response: "",
+    favorite: false
  
-//   },
-//   answers: [],
+  },
+  answers: [],
  answer: null,
   status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
   error: null,
   favorites: [], 
+    deletedAnswerId: null,
 };
 
 export const answerCreate = createAsyncThunk("answer/create", async (answerForm) => {
@@ -24,13 +26,14 @@ export const answerCreate = createAsyncThunk("answer/create", async (answerForm)
 });
 
 
-export const answerSaveFavorite = createAsyncThunk("anser/update", async (taskInfo) => {
-  console.log("redux answerSaveFavorite favorite", taskInfo)
-  const { id, favorite } = taskInfo
-  const response = await answerService.answerSaveFavorite(id, favorite)
-  console.log("redux answerSaveFavorite response", response)
+export const updateFavorite = createAsyncThunk("answers/update", async (favorited) => {
+  console.log("redux updateFavorite favorite", favorited)
+//   const { id, favorite } = taskInfo
+  const response = await answerService.updateFavorite(favorited)
+  console.log("redux updateFavorite response", response)
   return response.data
 })
+
 
 
 
@@ -41,6 +44,13 @@ export const answerAll = createAsyncThunk("answers/getAll", async () => {
   return response.data;
 });
 
+
+export const answerDelete = createAsyncThunk("answers/delete", async (id) => {
+  console.log("redux answerDelete::");
+  const response = await answerService.answerDelete();
+  console.log(response);
+  return response.data;
+});
 
 export const answerSlice = createSlice({
   name: "answers",
@@ -60,6 +70,22 @@ export const answerSlice = createSlice({
       })
       .addCase(answerCreate.rejected, (state, action) => {
         console.log("answerSlice answerCreate.rejected");
+        state.status = "failed";
+        state.error = action.error.message;
+      })
+
+       // Delete an answer
+      .addCase(answerDelete.pending, (state, action) => {
+        console.log("answerSlice answerDelete.pending", state.status);
+        state.status = "loading";
+      })
+      .addCase(answerDelete.fulfilled, (state, action) => {
+        console.log("answerSlice answerDelete.fulfilled", action.payload.data);
+        state.status = "succeeded";
+     state.answers = state.answers.filter((a) => a.id !== action.payload.data); 
+      })
+      .addCase(answerDelete.rejected, (state, action) => {
+        console.log("answerSlice answerDelete.rejected", action.error.message);
         state.status = "failed";
         state.error = action.error.message;
       })
@@ -84,17 +110,17 @@ export const answerSlice = createSlice({
     //     state.error = action.error.message;
     //   })
 
-          .addCase(answerSaveFavorite.pending, (state, action) => {
-            console.log("projectSlice answerSaveFavorite.pending")
+          .addCase(updateFavorite.pending, (state, action) => {
+            console.log("answerSlice updateFavorite.pending")
             state.status = "loading";
           })
-          .addCase(answerSaveFavorite.fulfilled, (state, action) => {
-            console.log("projectSlice answerSaveFavorite.fulfilled")
+          .addCase(updateFavorite.fulfilled, (state, action) => {
+            console.log("answerSlice updateFavorite.fulfilled")
               state.status = "succeeded";
-        state.favorites = action.payload;
+        state.answer = action.payload.answer;
           })
-          .addCase(answerSaveFavorite.rejected, (state, action) => {
-            console.log("projectSlice answerSaveFavorite.rejected")
+          .addCase(updateFavorite.rejected, (state, action) => {
+            console.log("answerSlice updateFavorite.rejected")
              state.status = "failed";
         state.error = action.error.message;
           })

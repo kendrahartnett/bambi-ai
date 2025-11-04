@@ -1,6 +1,6 @@
 import answerModel from "./answerModel.js"; // Adjust the import path as necessary
 
-const addFavorites = async (req, res) => {
+const updateFavorite = async (req, res) => {
   const { id } = req.params; // Assuming you are passing the answer ID in the URL parameters
 
   try {
@@ -23,4 +23,4 @@ const addFavorites = async (req, res) => {
   }
 };
 
-export default addFavorites;
+export default updateFavorite;
