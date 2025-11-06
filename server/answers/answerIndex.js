@@ -10,7 +10,8 @@ const answerRouter = express.Router()
 answerRouter.post("/", answerCreate)
 answerRouter.get("/", answerGetAll)
 answerRouter.delete("/:id", answerDelete)
-answerRouter.put("/favorite", updateFavorite)
+
+answerRouter.put("/:id/favorite", updateFavorite)
 
 
 export default answerRouter

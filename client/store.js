@@ -4,6 +4,6 @@ import answerReducer from "./src/redux/answerSlice.js"
 
 export const store = configureStore({
     reducer: {
-        answers: answerReducer
+        answers: answerReducer,
     }
 })

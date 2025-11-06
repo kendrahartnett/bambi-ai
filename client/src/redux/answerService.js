@@ -15,7 +15,7 @@ const answerService = {
 
     updateFavorite: async (favorited) => {
         console.log("Service favorited: ", favorited)
-        return await axios.put(`${import.meta.env.VITE_NODE_API}/answer/favorite`, { favorited: favorited })
+        return await axios.put(`${import.meta.env.VITE_NODE_API}/answers/${favorited.id}/favorite`,  favorited )
     },
 
     answerGetAll: async () => {
@@ -25,7 +25,7 @@ const answerService = {
     answerDelete: async (id) => {
         console.log("Attempting to DELETE answer", id)
 
-        const response = await axios.delete(`${import.meta.env.VITE_NODE_API}/answer/${id}`)
+        const response = await axios.delete(`${import.meta.env.VITE_NODE_API}/answers/${id}`)
         console.log("Successfully deleted answer with ID:", id);
         return response
     },

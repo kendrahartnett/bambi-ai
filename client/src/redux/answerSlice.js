@@ -11,7 +11,7 @@ const initialState = {
  
   },
   answers: [],
- answer: null,
+//  answer: null,
   status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
   error: null,
   favorites: [], 
@@ -28,7 +28,7 @@ export const answerCreate = createAsyncThunk("answer/create", async (answerForm)
 
 export const updateFavorite = createAsyncThunk("answers/update", async (favorited) => {
   console.log("redux updateFavorite favorite", favorited)
-//   const { id, favorite } = taskInfo
+  // const { id, favorite } = favorited
   const response = await answerService.updateFavorite(favorited)
   console.log("redux updateFavorite response", response)
   return response.data
@@ -51,6 +51,14 @@ export const answerDelete = createAsyncThunk("answers/delete", async (id) => {
   console.log(response);
   return response.data;
 });
+
+
+
+
+
+
+
+
 
 export const answerSlice = createSlice({
   name: "answers",

@@ -1,14 +1,17 @@
 import answerModel from "./answerModel.js"; // Adjust the import path as necessary
 
 const updateFavorite = async (req, res) => {
-  const { id } = req.params; // Assuming you are passing the answer ID in the URL parameters
+  const { id } = req.params
+  const { id: answerId, favorite } = req.body
+  console.log(req.body)
+  console.log("favorited:", favorite, answerId, id)
 
   try {
-    // Find the answer by its ID and update its favorite status to true
+ 
     const updatedAnswer = await answerModel.findByIdAndUpdate(
       id,
-      { $set: { favorite: true } }, // Use MongoDB's update operator to set the favorite field to true
-      { new: true } // This option ensures that the updated document is returned
+      { $set: { favorite: favorite } }, 
+      { new: true } 
     );
 
     if (!updatedAnswer) {
