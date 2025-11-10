@@ -6,6 +6,7 @@ import { answerAll, answerCreate, updateFavorite, answerDelete } from "./redux/a
 import { IoHomeOutline } from "react-icons/io5"
 import { Link } from "react-router"
 import FavoriteButton from "./FavoriteButton.jsx"
+import toast, { Toaster } from "react-hot-toast"
 
 const HistoryMap = ({ answerId }) => {
     const dispatch = useDispatch()
@@ -19,26 +20,28 @@ const HistoryMap = ({ answerId }) => {
         dispatch(answerAll())
     }, [])
 
-    const handleClick = () => {
-        setCheckTrue(!checkTrue)
-        dispatch(updateFavorite({ id: answerId, favorite: true }))
-    }
 
     const handleDelete = (id) => {
         console.log("handleDelete", id)
 
+toast.success('Search history deleted!', {
+  icon: '💥',
+
+  style: {
+    border: '2px solid #ad46ff',
+    padding: '12px',
+    color: '#713200',
+  }
+});
         dispatch(answerDelete(id))
     }
 
-    const toggleFavorite = () => {
-        console.log("toggleFavorite")
-        const favoriteStatus = !isFavorite
-        dispatch(updateFavorite({ id: answerId, favorite: favoriteStatus }))
-        setIsFavorite(favoriteStatus)
-    }
 
     return (
-        <>           <div className='navbar bg-base-200 shadow-sm'>
+        <>
+        
+             <Toaster position='top-center' reverseOrder={false} />
+                   <div className='navbar bg-base-200 shadow-sm'>
                     <div className='flex-1'>
                         <h1 className='text-4xl words ml-40 text-purple-500 mark'>Search History</h1>
                     </div>
@@ -117,7 +120,7 @@ const HistoryMap = ({ answerId }) => {
                                                 </label>
                                             </th>
                                             <th>
-                                                <button type='button' onClick={handleDelete} className='btn btn-ghost btn-xs mark'>
+                                                <button type='button' onClick={() => handleDelete(ans.id)} className='btn btn-ghost btn-xs mark'>
                                                     Delete
                                                 </button>
                                             </th>

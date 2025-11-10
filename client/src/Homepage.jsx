@@ -10,7 +10,6 @@ import toast, { Toaster } from "react-hot-toast"
 const Homepage = ({ answerId }) => {
     const dispatch = useDispatch()
 
-    const { id } = useParams()
     const answerStatus = useSelector((state) => state.answers.status)
     const createdAnswer = useSelector((state) => state.answers.answer)
     const loading = useSelector((state) => state.answers.loading)
@@ -23,7 +22,6 @@ const Homepage = ({ answerId }) => {
     const [showSuccess, setShowSuccess] = useState(false)
     const [answerForm, setAnswerForm] = useState({ model: "", prompt: "" })
     const notify = () => toast("Here is your toast.")
-   
 
     useEffect(() => {
         dispatch(answerAll())
@@ -42,16 +40,16 @@ const Homepage = ({ answerId }) => {
     }
 
     const handleCopyClick = () => {
-    const textToCopy = makeAnswer?.response; // Use optional chaining to avoid undefined errors
-    if (textToCopy) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-            console.log(textToCopy);
-            toast.success("Text copied!");
-        });
-    } else {
-        console.error("Text to copy is undefined");
-        toast.error("Failed to copy text"); // Show an error toast if the text is undefined
-    }
+        const textToCopy = makeAnswer?.response 
+        if (textToCopy) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                console.log(textToCopy)
+                toast.success("Text copied!")
+            })
+        } else {
+            console.error("Text to copy is undefined")
+            toast.error("Failed to copy text") 
+        }
     }
 
     return (
@@ -61,7 +59,7 @@ const Homepage = ({ answerId }) => {
                 <div className='flex-1'>
                     <div className='flex'>
                         <img
-                            className='w-14 rounded mr-3 ml-16 cursor-pointer'
+                            className='w-14 rounded mr-3 ml-1 cursor-pointer'
                             src={new URL("./assets/bambilogo.png", import.meta.url).href}
                         />
                         <h1 className='text-4xl words mt-1 text-purple-500 mark'>Bambi-AI</h1>
@@ -131,7 +129,7 @@ const Homepage = ({ answerId }) => {
             )}
 
             {answerStatus === "succeeded" && (
-                <div className='flex justify-center bg-base-300 p-12 mt-34 h-[30vh] overflow-y-auto'>
+                <div className='flex justify-center bg-base-300 p-12 mt-34 h-[38vh] overflow-y-auto'>
                     <div className='text-center text-lg m-1' value={text}>
                         <Markdown id='response-text'>{makeAnswer.response}</Markdown>
 

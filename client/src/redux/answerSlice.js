@@ -46,15 +46,20 @@ export const answerAll = createAsyncThunk("answers/getAll", async () => {
 
 
 export const answerDelete = createAsyncThunk("answers/delete", async (id) => {
-  console.log("redux answerDelete::");
-  const response = await answerService.answerDelete();
+  console.log("redux answerDelete::", id);
+  const response = await answerService.answerDelete(id);
   console.log(response);
   return response.data;
 });
 
 
 
-
+export const answerGetOne = createAsyncThunk("answers/getOne", async (id) => {
+  console.log("redux answerGetOne answer id:", id);
+  const response = await answerService.answerGetOne(id);
+  console.log("redux answerGetOne answer response:", response);
+  return response.data;
+});
 
 
 
@@ -149,6 +154,21 @@ export const answerSlice = createSlice({
         state.loading = false;
       })
 
+                 // Answers get one 
+      .addCase(answerGetOne.pending, (state, action) => {
+        console.log("answerSlice answerGetOne.pending", action.payload);
+        state.loading = true;
+      })
+      .addCase(answerGetOne.fulfilled, (state, action) => {
+        console.log("answerSlice answerGetOne.fulfilled", action.payload.answer[0]);
+        state.loading = false;
+        // Updates state
+        state.answer = action.payload.answer[0];
+      })
+      .addCase(answerGetOne.rejected, (state, action) => {
+        console.log("answerSlice answerGetOne.rejected", action.payload);
+        state.loading = false;
+      })
       
     
   },

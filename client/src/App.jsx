@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux"
 import { answerAll, answerCreate, updateFavorite, answerDelete } from "./redux/answerSlice.js"
 import Homepage from "./Homepage.jsx"
 import HistoryMap from "./HistoryMap.jsx"
-import FavoriteSearch from "./assets/FavoriteSearch.jsx"
+import FavoriteSearch from "./FavoriteSearch.jsx"
 import "./App.css"
 
 

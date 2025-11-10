@@ -29,6 +29,12 @@ const answerService = {
         console.log("Successfully deleted answer with ID:", id);
         return response
     },
+
+          answerGetOne: async (id) => {
+        return await axios.get(
+          `${import.meta.env.VITE_NODE_SERVER_URL}/answers/details/${id}`
+        )
+      },
 }
 
 export default answerService
