@@ -34,6 +34,8 @@ toast.success('Search history deleted!', {
   }
 });
         dispatch(answerDelete(id))
+
+        // wtf?
     }
 
 
