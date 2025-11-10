@@ -18,7 +18,7 @@ const HistoryMap = ({ answerId }) => {
 
     useEffect(() => {
         dispatch(answerAll())
-    }, [])
+    }, [answers])
 
 
     const handleDelete = (id) => {
