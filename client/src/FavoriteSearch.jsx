@@ -6,6 +6,7 @@ import { answerAll, answerCreate, updateFavorite, answerDelete } from "./redux/a
 import { IoHomeOutline } from "react-icons/io5"
 import { Link } from "react-router"
 import FavoriteButton from "./FavoriteButton.jsx"
+import toast, { Toaster } from "react-hot-toast"
 
 const FavoriteSearch = ({ answerId }) => {
     const dispatch = useDispatch()
@@ -27,6 +28,15 @@ const FavoriteSearch = ({ answerId }) => {
     const handleDelete = (id) => {
         console.log("handleDelete", id)
 
+toast.success('Favorite deleted!', {
+  icon: '💥',
+
+  style: {
+    border: '2px solid #ad46ff',
+    padding: '12px',
+    color: '#713200',
+  }
+});
         dispatch(answerDelete(id))
     }
 
@@ -38,6 +48,7 @@ const FavoriteSearch = ({ answerId }) => {
     }
   return (
 <>
+     <Toaster position='top-center' reverseOrder={false} />
      <div className='navbar bg-base-200 shadow-sm'>
                     <div className='flex-1'>
                         <h1 className='text-4xl words ml-40 text-purple-500 mark'>Saved Favorites</h1>
@@ -117,7 +128,7 @@ const FavoriteSearch = ({ answerId }) => {
                                                 </label>
                                             </th>
                                             <th>
-                                                <button type='button' onClick={handleDelete} className='btn btn-ghost btn-xs mark'>
+                                                <button type='button' onClick={() => handleDelete(ans.id)} className='btn btn-ghost btn-xs mark'>
                                                     Delete
                                                 </button>
                                             </th>

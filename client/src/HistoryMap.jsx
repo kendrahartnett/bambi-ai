@@ -18,7 +18,7 @@ const HistoryMap = ({ answerId }) => {
 
     useEffect(() => {
         dispatch(answerAll())
-    }, [])
+    }, [answers])
 
 
     const handleDelete = (id) => {
@@ -34,6 +34,8 @@ toast.success('Search history deleted!', {
   }
 });
         dispatch(answerDelete(id))
+
+        // wtf?
     }
 
 
