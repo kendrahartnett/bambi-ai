@@ -20,68 +20,55 @@ const FavoriteSearch = ({ answerId }) => {
         dispatch(answerAll())
     }, [])
 
-    const handleClick = () => {
-        setCheckTrue(!checkTrue)
-        dispatch(updateFavorite({ id: answerId, favorite: true }))
-    }
-
     const handleDelete = (id) => {
         console.log("handleDelete", id)
 
-toast.success('Favorite deleted!', {
-  icon: '💥',
+        toast.success("Favorite deleted!", {
+            icon: "💥",
 
-  style: {
-    border: '2px solid #ad46ff',
-    padding: '12px',
-    color: '#713200',
-  }
-});
+            style: {
+                border: "2px solid #ad46ff",
+                padding: "12px",
+                color: "#713200",
+            },
+        })
         dispatch(answerDelete(id))
     }
 
-    const toggleFavorite = () => {
-        console.log("toggleFavorite")
-        const favoriteStatus = !isFavorite
-        dispatch(updateFavorite({ id: answerId, favorite: favoriteStatus }))
-        setIsFavorite(favoriteStatus)
-    }
-  return (
-<>
-     <Toaster position='top-center' reverseOrder={false} />
-     <div className='navbar bg-base-200 shadow-sm'>
-                    <div className='flex-1'>
-                        <h1 className='text-4xl words ml-40 text-purple-500 mark'>Saved Favorites</h1>
-                    </div>
-                    <div className='flex gap-2'>
-                        <input
-                            type='text'
-                            placeholder='Search'
-                            className='input input-bordered w-58'
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
-                        <div className='dropdown dropdown-end'>
-                            <div className='tooltip tooltip-bottom' data-tip='Home'>
-                                <Link to='/'>
-                                    <a onClick={() => setShowHistory(false)} className='btn mr- ml-1 rounded-'>
-                                        <IoHomeOutline />
-                                    </a>
-                                </Link>
-                            </div>
-                            <div className='tooltip tooltip-bottom' data-tip='Favorites'>
-                                <Link to='/history'>
-                                    <a onClick={() => setShowHistory(false)} className='btn mr-4 ml-1 rounded-'>
-                                        Hsitory
-                                    </a>
-                                </Link>
-                            </div>
+    return (
+        <>
+            <Toaster position='top-center' reverseOrder={false} />
+            <div className='navbar bg-base-200 shadow-sm'>
+                <div className='flex-1'>
+                    <h1 className='text-4xl words ml-40 text-purple-500 mark'>Saved Favorites</h1>
+                </div>
+                <div className='flex gap-2'>
+                    <input
+                        type='text'
+                        placeholder='Search'
+                        className='input input-bordered w-58'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <div className='dropdown dropdown-end'>
+                        <div className='tooltip tooltip-bottom' data-tip='Home'>
+                            <Link to='/'>
+                                <a onClick={() => setShowHistory(false)} className='btn mr- ml-1 rounded-'>
+                                    <IoHomeOutline />
+                                </a>
+                            </Link>
+                        </div>
+                        <div className='tooltip tooltip-bottom' data-tip='History'>
+                            <Link to='/history'>
+                                <a onClick={() => setShowHistory(false)} className='btn mr-4 ml-1 rounded-'>
+                                    Hsitory
+                                </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
+            </div>
             <div className='answer  w-full text-center mt-10 p-4 h-[750px] overflow-y-auto pt-'>
-     
-
                 <div className='flex justify-between'>
                     <div></div>
                 </div>
@@ -106,7 +93,8 @@ toast.success('Favorite deleted!', {
                                     (ans) =>
                                         ans.prompt.toLowerCase().includes(search) ||
                                         ans.model.toLowerCase().includes(search) ||
-                                        ans.response.toLowerCase().includes(search))
+                                        ans.response.toLowerCase().includes(search)
+                                )
                                 .filter((ans) => ans.favorite === true)
                                 .map((ans, index) => (
                                     <>
@@ -128,7 +116,11 @@ toast.success('Favorite deleted!', {
                                                 </label>
                                             </th>
                                             <th>
-                                                <button type='button' onClick={() => handleDelete(ans.id)} className='btn btn-ghost btn-xs mark'>
+                                                <button
+                                                    type='button'
+                                                    onClick={() => handleDelete(ans.id)}
+                                                    className='btn btn-ghost btn-xs mark'
+                                                >
                                                     Delete
                                                 </button>
                                             </th>
@@ -149,10 +141,8 @@ toast.success('Favorite deleted!', {
                     </table>
                 </div>
             </div>
-
-
-</>
-  )
+        </>
+    )
 }
 
 export default FavoriteSearch

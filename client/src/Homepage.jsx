@@ -17,6 +17,8 @@ const Homepage = ({ answerId }) => {
     const makeAnswer = createdAnswer.buildAnswer
 
     const [text, setText] = useState(JSON.stringify(makeAnswer))
+
+    
     const modelOptions = ["gemma2", "mistral", "deepseek-r1", "gpt-oss"]
 
     const [showSuccess, setShowSuccess] = useState(false)
@@ -62,7 +64,7 @@ const Homepage = ({ answerId }) => {
                             className='w-14 rounded mr-3 ml-1 cursor-pointer'
                             src={new URL("./assets/bambilogo.png", import.meta.url).href}
                         />
-                        <h1 className='text-4xl words mt-1 text-purple-500 mark'>Bambi-AI</h1>
+                        <h1 className='text-2xl words mt-2 text-purple-00 mark'>Bambi-AI</h1>
                     </div>
                 </div>
                 <div className='flex gap-2'>
@@ -84,8 +86,19 @@ const Homepage = ({ answerId }) => {
             <div className='tooltip tooltip-bottom' data-tip='View History'>
                 <Link to='/history'></Link>
             </div>
+<div  className='flex items-center justify-center w-full mt-8'>
+    
+    <h1 className="text-5xl"> Welcome to <span className="mark text-purple-500">Bambi</span>.</h1>
 
+   
+</div>
+
+<h2 className='flex items-center justify-center w-full mt-1' > Your AI-powered copilot for the web.</h2>
             <div className='flex items-center justify-center w-full mt-18'>
+
+
+
+
                 <form onSubmit={handleSubmit} className='card bg-base-300 p-20 rounded-2xl'>
                     <div className='flex'>
                         <select className='select w-1/2 max-w-xs' onChange={(e) => setAnswerForm({ ...answerForm, model: e.target.value })}>
@@ -103,6 +116,7 @@ const Homepage = ({ answerId }) => {
                             type='text'
                             className='input input-bordered input-primary w-[800px] max-w-xs'
                             value={answerForm.prompt}
+                            placeholder="Ask me anything..."
                             onChange={(e) => setAnswerForm({ ...answerForm, prompt: e.target.value })}
                             id='prompt'
                             required
@@ -129,7 +143,7 @@ const Homepage = ({ answerId }) => {
             )}
 
             {answerStatus === "succeeded" && (
-                <div className='flex justify-center bg-base-300 p-12 mt-34 h-[38vh] overflow-y-auto'>
+                <div className='flex justify-center bg-base-300 p-12 mt-34 h-[30vh] overflow-y-auto'>
                     <div className='text-center text-lg m-1' value={text}>
                         <Markdown id='response-text'>{makeAnswer.response}</Markdown>
 
