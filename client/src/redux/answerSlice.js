@@ -108,7 +108,7 @@ export const answerSlice = createSlice({
     //      .addCase(saveFavorite.pending, (state) => {
     //     console.log("DD saveFavorite.pending", state.status);
     //     state.status = "loading";
-    //   })
+    //   }) 
     //   .addCase(saveFavorite.fulfilled, (state, action) => {
     //     console.log("answerSlice saveFavorite.fulfilled", action.payload);
     //      if (!state.favorites.some(fav => fav.id === action.payload.id)) {
