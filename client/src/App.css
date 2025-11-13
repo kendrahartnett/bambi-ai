@@ -1,5 +1,5 @@
 /* From Uiverse.io by ShadowShahriar */
-button {
+.buttonb {
     --border-radius: 10px;
     --border-width: 4px;
     appearance: none;
@@ -14,7 +14,7 @@ button {
     z-index: 2;
 }
 
-button::after {
+.buttonb::after {
     --m-i: linear-gradient(#000, #000);
     --m-o: content-box, padding-box;
     content: "";
@@ -38,7 +38,7 @@ button::after {
     animation-play-state: paused;
 }
 
-button:hover::after {
+.buttonb:hover::after {
     animation-play-state: running;
 }
 
@@ -48,14 +48,17 @@ button:hover::after {
     }
 }
 
-button,
-button::after {
+.buttonb,
+.buttonb::after {
     box-sizing: border-box;
 }
 
-button:active {
+.buttonb:active {
     --border-width: 5px;
 }
+
+
+
 
 /* From Uiverse.io by Dennyhml */
 .bubble {

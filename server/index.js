@@ -2,7 +2,6 @@ import "dotenv/config"
 import express from "express"
 import cors from "cors"
 import mongoose from "mongoose"
-// import chatCompletion from "./chatCompletion.js"
 import answerRouter from "./answers/answerIndex.js"
 
 const port = process.env.EXPRESS_PORT || 8080
