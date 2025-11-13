@@ -1,8 +1,8 @@
  # Welcome to Bambi-AI
 
+![alt text](image.png)
 
 
-![bambi-ai-homepage](./img/bambi-ai-homepage.png "bambi-ai-homepage")
 
 
 
@@ -20,7 +20,7 @@ Welcome to **Bambi-AI**, an open-source, full stack AI web application built usi
 - **Extensible Architecture:** Designed to be modular, making it easy to add new features or integrations.
 - **History and Favorites Management:** Users can view their interaction history, save favorite responses for quick access.
   
-![bambi-ai-prompt-response](./img/bambi-ai-prompt-response.png "bambi-ai-prompt-response")
+
 
 
 ## Getting Started
@@ -64,8 +64,16 @@ Before you start, ensure you have the following installed:
 
 ## Usage
 
-Once the application is running, navigate to `http://localhost:3000` (or whatever port your frontend server is configured to run on) in your browser. You should see the Bambi-AI interface where you can log in or register for an account and start interacting with AI models. Users can select an AI model from Ollama, ask questions, copy responses, and continue interaction seamlessly. The history page allows users to view past interactions, add favorites, and delete entries as needed.
+Once the application is running with a server (npm run dev), navigate to `http://localhost:3000` (or whatever port your frontend server is configured to run on) in your browser. You should see the Bambi-AI interface where you can log in or register for an account and start interacting with AI models. Users can select an AI model from Ollama, ask questions, copy responses, and continue interaction seamlessly. The history page allows users to view past interactions, add favorites, and delete entries as needed. There is also a frontend search on the history and saved favorites page so the user can easily find an answer.
 
+
+## Images
+
+![bambi-ai-homepage](./img/bambi-ai-homepage.png "bambi-ai-homepage")
+
+![alt text](image-2.png)
+
+![alt text](image-3.png)
 
 
 ## License

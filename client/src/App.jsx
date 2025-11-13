@@ -6,6 +6,7 @@ import Homepage from "./Homepage.jsx"
 import HistoryMap from "./HistoryMap.jsx"
 import FavoriteSearch from "./FavoriteSearch.jsx"
 import "./App.css"
+import FullChatAi from "./FullChatAi.jsx"
 
 
 
@@ -20,9 +21,11 @@ function App() {
     return (
         <>
             <Routes>
-                <Route path='/' element={<Homepage />} />
+                <Route path='/' element={<FullChatAi />} />
                 <Route path='/history' element={<HistoryMap />} />
                 <Route path='/favorites' element={<FavoriteSearch />} />
+                <Route path='/bambi' element={<Homepage />} />
+
 
             </Routes>
         </>

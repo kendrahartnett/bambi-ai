@@ -60,10 +60,11 @@ const Homepage = ({ answerId }) => {
             <div className='navbar bg-base-200 shadow-sm'>
                 <div className='flex-1'>
                     <div className='flex'>
+                        <Link to="/">
                         <img
                             className='w-14 rounded mr-3 ml-1 cursor-pointer'
                             src={new URL("./assets/bambilogo.png", import.meta.url).href}
-                        />
+                        /></Link>
                         <h1 className='text-2xl words mt-2 text-purple-00 mark'>Bambi-AI</h1>
                     </div>
                 </div>
@@ -86,7 +87,7 @@ const Homepage = ({ answerId }) => {
             <div className='tooltip tooltip-bottom' data-tip='View History'>
                 <Link to='/history'></Link>
             </div>
-<div  className='flex items-center justify-center w-full mt-8'>
+<div  className='flex items-center justify-center w-full mt-'>
     
     <h1 className="text-5xl"> Welcome to <span className="mark text-purple-500">Bambi</span>.</h1>
 
@@ -122,7 +123,7 @@ const Homepage = ({ answerId }) => {
                             required
                         />
 
-                        <button type='submit' disabled={loading} className='btn btn-secondary mark'>
+                        <button type='submit' disabled={loading} className='btn btn-primary buttonb mark'>
                             Ask bambi
                         </button>
                     </div>
@@ -143,7 +144,7 @@ const Homepage = ({ answerId }) => {
             )}
 
             {answerStatus === "succeeded" && (
-                <div className='flex justify-center bg-base-300 p-12 mt-34 h-[30vh] overflow-y-auto'>
+                <div className='flex justify-center bg-base-300 p-12 mt-28 h-[34vh] overflow-y-auto'>
                     <div className='text-center text-lg m-1' value={text}>
                         <Markdown id='response-text'>{makeAnswer.response}</Markdown>
 
@@ -153,7 +154,7 @@ const Homepage = ({ answerId }) => {
                             </div>
 
                             <div className='mt-12'>
-                                <button className='cursor-pointer btn mt-4 mark' onClick={handleRefresh}>
+                                <button className='cursor-pointer buttonb btn mt-4 mark' onClick={handleRefresh}>
                                     Ask Another ?
                                 </button>
                             </div>
