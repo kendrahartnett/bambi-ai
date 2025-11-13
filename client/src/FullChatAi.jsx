@@ -37,24 +37,25 @@ const FullChatAi = () => {
         }
     }, [answers])
 
-
+  const scrollToRecentMessage = () => {
+    const recentMessage = document.getElementById("message")
+    if (recentMessage) {
+      recentMessage.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+    scrollToRecentMessage()
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         console.log("handleSUBMIT")
 
-       if (loaderContainerRef.current) {
-            loaderContainerRef.current.scrollIntoView({ behavior: "smooth" });
-        }
-
-          if (chatContainerRef.current) {
-            chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight
-        }
-
+   
         setShowSuccess(true)
 
-        dispatch(answerCreate(answerForm))
-        setAnswerForm("")
+        dispatch(answerCreate(answerForm))     
+ scrollToRecentMessage()
+
+        setAnswerForm({ model: "", prompt: "" })
     }
 
     const handleRefresh = () => {
@@ -126,11 +127,11 @@ const FullChatAi = () => {
                     </div>
                 
 
-                    <div id='chat-container' ref={chatContainerRef} className='h-[50vh] overflow-y-auto mt-8 -ml- bg-base- rounded'>
-                        <ul class='mt-16 space-y-5'>
+                    <div id='chat-container' ref={chatContainerRef} className='h-[50vh] overflow-y-auto mt-8 -ml- bg-base- rounded '>
+                        <ul class='mt-16 space-y-5 '>
                             {answers.map((ans, index) => (
                                 <>
-                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4'>
+                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 '>
                                         <div class='grow text-end space-y-3'>
                                             {/* <!-- Card --> */}
                                             <div class='inline-block bg-purple-600 rounded-lg p-4 shadow-2xs'>
@@ -162,10 +163,10 @@ const FullChatAi = () => {
                             ))}
                         </ul>
 
-                        <ul class='mt-16 space-y-5'>
+                        <ul id="message" class='mt-16 space-y-5 message last-child [scroll-behavior=smooth]'>
                             {answerStatus === "succeeded" && (
                                 <>
-                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4'>
+                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 message last-child [scroll-behavior=smooth]'>
                                         <div class='grow text-end space-y-3'>
                                             <div class='inline-block bg-purple-600 rounded-lg p-4 shadow-2xs'>
                                                 <p class='text-sm text-white'>{makeAnswer.prompt}</p>
@@ -182,7 +183,7 @@ const FullChatAi = () => {
                                             className='shrink-0 size-10 rounded-full'
                                             src={new URL("./assets/bambilogo.png", import.meta.url).href}
                                         />
-                                        <div class='grow max-w-[90%] md:max-w-2xl w-full space-y-3'>
+                                        <div class='grow max-w-[90%] md:max-w-2xl w-full space-y-3 message last-child [scroll-behavior=smooth]'>
                                             {/* <!-- Card --> */}
                                             <div class='inline-block bg-white border border-gray-200 rounded-lg p-4 space-y-3 dark:bg-neutral-900 dark:border-neutral-700'>
                                                 <h2 class='font-medium text-gray-800 dark:text-white'>{makeAnswer.model}</h2>
@@ -291,7 +292,7 @@ const FullChatAi = () => {
                                                                 <path d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8' />
                                                                 <path d='M21 3v5h-5' />
                                                             </svg>
-                                                            New answer
+                                                            New question
                                                         </button>
                                                     </div>
                                                 </div>
@@ -303,12 +304,15 @@ const FullChatAi = () => {
                             )}
                         </ul>
 
-                        <div  id="loaderDiv" ref={loaderContainerRef}></div>
+                        <div  id="loaderDiv" ref={chatContainerRef}></div>
+                    </div>
+                </div>
+
 
                         {answerStatus === "loading" && (
                             <div
                               id="loaderDiv" ref={loaderContainerRef}
-                                className='flex flex-col items-center justify-center mt-8 mb-4'
+                                className='flex flex-col items-center justify-center -mt-13'
                             >
                                 <div className='loader'>
                                     <div className='red bar'></div>
@@ -319,10 +323,7 @@ const FullChatAi = () => {
                                     <div className='violet bar'></div>
                                 </div>
                             </div>
-                        )}
-                    </div>
-                </div>
-
+                         )} 
                 <div className='sticky bottom-0 z-10 mx-auto flex justify-center mt-4 ml-5'>
                     <form onSubmit={handleSubmit} className='card '>
                         <div class='max-w-6xl mx-auto sticky bottom-0 z-10 pt-2 pb-4 '>
