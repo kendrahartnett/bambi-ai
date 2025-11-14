@@ -29,7 +29,7 @@ const FullChatAi = () => {
 
     useEffect(() => {
         dispatch(answerAll())
-    }, [])
+    }, [answers])
 
     useEffect(() => {
         if (chatContainerRef.current) {
@@ -37,13 +37,13 @@ const FullChatAi = () => {
         }
     }, [answers])
 
-  const scrollToRecentMessage = () => {
-    const recentMessage = document.getElementById("message")
-    if (recentMessage) {
-      recentMessage.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-    scrollToRecentMessage()
+//   const scrollToRecentMessage = () => {
+//     const recentMessage = document.getElementById("message")
+//     if (recentMessage) {
+//       recentMessage.scrollIntoView({ behavior: "smooth" })
+//     }
+//   }
+//     scrollToRecentMessage()
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -53,7 +53,7 @@ const FullChatAi = () => {
         setShowSuccess(true)
 
         dispatch(answerCreate(answerForm))     
- scrollToRecentMessage()
+//  scrollToRecentMessage()
 
         setAnswerForm({ model: "", prompt: "" })
     }
@@ -129,7 +129,7 @@ const FullChatAi = () => {
 
                     <div id='chat-container' ref={chatContainerRef} className='h-[50vh] overflow-y-auto mt-8 -ml- bg-base- rounded '>
                         <ul class='mt-16 space-y-5 '>
-                            {answers.map((ans, index) => (
+                            {answers.map((ans, index) => index !== answers.length - 1 &&  (
                                 <>
                                     <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 '>
                                         <div class='grow text-end space-y-3'>
@@ -163,10 +163,10 @@ const FullChatAi = () => {
                             ))}
                         </ul>
 
-                        <ul id="message" class='mt-16 space-y-5 message last-child [scroll-behavior=smooth]'>
+                        <ul id="message" class='mt-16 space-y-5 '>
                             {answerStatus === "succeeded" && (
                                 <>
-                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 message last-child [scroll-behavior=smooth]'>
+                                    <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 '>
                                         <div class='grow text-end space-y-3'>
                                             <div class='inline-block bg-purple-600 rounded-lg p-4 shadow-2xs'>
                                                 <p class='text-sm text-white'>{makeAnswer.prompt}</p>
@@ -183,7 +183,7 @@ const FullChatAi = () => {
                                             className='shrink-0 size-10 rounded-full'
                                             src={new URL("./assets/bambilogo.png", import.meta.url).href}
                                         />
-                                        <div class='grow max-w-[90%] md:max-w-2xl w-full space-y-3 message last-child [scroll-behavior=smooth]'>
+                                        <div class='grow max-w-[90%] md:max-w-2xl w-full space-y-3 '>
                                             {/* <!-- Card --> */}
                                             <div class='inline-block bg-white border border-gray-200 rounded-lg p-4 space-y-3 dark:bg-neutral-900 dark:border-neutral-700'>
                                                 <h2 class='font-medium text-gray-800 dark:text-white'>{makeAnswer.model}</h2>
@@ -304,7 +304,7 @@ const FullChatAi = () => {
                             )}
                         </ul>
 
-                        <div  id="loaderDiv" ref={chatContainerRef}></div>
+                        {/* <div  id="loaderDiv" ref={chatContainerRef}></div> */}
                     </div>
                 </div>
 
@@ -453,6 +453,8 @@ const FullChatAi = () => {
                                                 <button
                                                     type='submit'
                                                     class='buttonb inline-flex btn btn-primary cursor-pointer shrink-0 justify-center items-center mark  rounded-lg  focus:z-10'
+                                                    // disabled={true}
+
                                                 >
                                                     Ask Bambi
                                                 </button>

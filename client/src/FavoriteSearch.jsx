@@ -84,7 +84,7 @@ const FavoriteSearch = ({ answerId }) => {
                                 <div className='tooltip tooltip-right' data-tip='Favorite'>
                                     <th>♥️</th>
                                 </div>
-                                <th></th>
+                                <th>Delete</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -126,7 +126,7 @@ const FavoriteSearch = ({ answerId }) => {
                                             </th>
                                         </tr>
                                     </>
-                                ))}
+                                )).reverse()}
                         </tbody>
                         {/* foot */}
                         <tfoot>
@@ -135,7 +135,7 @@ const FavoriteSearch = ({ answerId }) => {
                                 <th>Answer</th>
                                 <th>Model</th>
                                 <th>Favorite</th>
-                                <th></th>
+                                <th>Delete</th>
                             </tr>
                         </tfoot>
                     </table>

@@ -91,7 +91,7 @@ toast.success('Search history deleted!', {
                                 <div className='tooltip tooltip-right' data-tip='Favorite'>
                                     <th>♥️</th>
                                 </div>
-                                <th></th>
+                                <th>Delete</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -128,7 +128,7 @@ toast.success('Search history deleted!', {
                                             </th>
                                         </tr>
                                     </>
-                                ))}
+                                )).reverse()}
                         </tbody>
                         {/* foot */}
                         <tfoot>
@@ -137,7 +137,7 @@ toast.success('Search history deleted!', {
                                 <th>Answer</th>
                                 <th>Model</th>
                                 <th>Favorite</th>
-                                <th></th>
+                                <th>Delete</th>
                             </tr>
                         </tfoot>
                     </table>
