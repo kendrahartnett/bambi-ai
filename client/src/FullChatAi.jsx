@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router"
-import { useParams } from "react-router"
+import axios from "axios"
 import { useSelector, useDispatch } from "react-redux"
-import { answerAll, answerCreate, updateFavorite, answerDelete } from "./redux/answerSlice.js"
+import { answerAll, answerCreate} from "./redux/answerSlice.js"
 import Markdown from "react-markdown"
 import { IoCopyOutline } from "react-icons/io5"
 import toast, { Toaster } from "react-hot-toast"
@@ -13,10 +13,15 @@ const FullChatAi = () => {
     const answerStatus = useSelector((state) => state.answers.status)
     const createdAnswer = useSelector((state) => state.answers.answer)
     const loading = useSelector((state) => state.answers.loading)
-    const { answers, answer } = useSelector((state) => state.answers)
+    const { answers } = useSelector((state) => state.answers)
+
     const makeAnswer = createdAnswer.buildAnswer
 
+       const limitedAnswers = answers.slice(-20)
+
     const [text, setText] = useState(JSON.stringify(makeAnswer))
+      const [content, setContent] = useState('');
+  const [file, setFile] = useState(null);
 
     const chatContainer = document.getElementById("chat-container")
     const modelOptions = ["gemma2", "mistral", "deepseek-r1", "gpt-oss"]
@@ -29,31 +34,36 @@ const FullChatAi = () => {
 
     useEffect(() => {
         dispatch(answerAll())
-    }, [answers])
+    }, [])
 
     useEffect(() => {
         if (chatContainerRef.current) {
             chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight
         }
-    }, [answers])
+    }, [])
 
-//   const scrollToRecentMessage = () => {
-//     const recentMessage = document.getElementById("message")
-//     if (recentMessage) {
-//       recentMessage.scrollIntoView({ behavior: "smooth" })
-//     }
-//   }
-//     scrollToRecentMessage()
+  const scrollToRecentMessage = () => {
+    const recentMessage = document.getElementById("message")
+    if (recentMessage) {
+      recentMessage.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+   
+
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         console.log("handleSUBMIT")
 
-   
+
         setShowSuccess(true)
 
+         scrollToRecentMessage()
+
         dispatch(answerCreate(answerForm))     
-//  scrollToRecentMessage()
+
+
+         scrollToRecentMessage()
 
         setAnswerForm({ model: "", prompt: "" })
     }
@@ -108,6 +118,9 @@ const FullChatAi = () => {
                 </div>
             </div>
 
+
+
+
             {/* <!-- Content --> */}
             <div class='relative'>
  
@@ -129,7 +142,9 @@ const FullChatAi = () => {
 
                     <div id='chat-container' ref={chatContainerRef} className='h-[50vh] overflow-y-auto mt-8 -ml- bg-base- rounded '>
                         <ul class='mt-16 space-y-5 '>
-                            {answers.map((ans, index) => index !== answers.length - 1 &&  (
+                            {limitedAnswers.map((ans, index) => 
+                            index !== limitedAnswers.length - 1 &&
+                              (
                                 <>
                                     <li class='max-w-2xl ms-auto flex justify-end gap-x-2 sm:gap-x-4 '>
                                         <div class='grow text-end space-y-3'>

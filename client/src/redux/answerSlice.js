@@ -16,6 +16,14 @@ const initialState = {
   error: null,
   favorites: [], 
     deletedAnswerId: null,
+
+     upload: {
+    percent: 0,           // 0‑100
+    loaded: 0,            // bytes already sent
+    total: 0,             // total bytes (if known)
+    chunkIndex: 0,        // 1‑based virtual chunk counter
+    totalChunks: 0,       // number of virtual chunks (ceil(total/CHUNK_SIZE))
+  },
 };
 
 export const answerCreate = createAsyncThunk("answer/create", async (answerForm) => {
@@ -68,27 +76,37 @@ export const answerGetOne = createAsyncThunk("answers/getOne", async (id) => {
 export const answerSlice = createSlice({
   name: "answers",
   initialState,
-  reducers: {},
+  reducers: {
+    // <- will be dispatched from the thunk
+    answerUploadProgress: (state, action) => {
+      const { percent, loaded, total, chunkIndex, totalChunks } = action.payload;
+      state.upload = { percent, loaded, total, chunkIndex, totalChunks };
+    },
+
+  },
   extraReducers: (builder) => {
     builder
       // Create an answer
       .addCase(answerCreate.pending, (state) => {
         console.log("answerSlice answerCreate.pending", state.status);
         state.status = "loading";
+             state.upload = initialState.upload;
       })
       .addCase(answerCreate.fulfilled, (state, action) => {
         console.log("answerSlice answerCreate.fulfilled", action.payload);
      state.status = "succeeded";
         state.answer = action.payload;
+            state.upload = initialState.upload;
       })
       .addCase(answerCreate.rejected, (state, action) => {
         console.log("answerSlice answerCreate.rejected");
         state.status = "failed";
         state.error = action.error.message;
+              state.upload = initialState.upload;
       })
 
        // Delete an answer
-      .addCase(answerDelete.pending, (state, action) => {
+      .addCase(answerDelete.pending, (state) => {
         console.log("answerSlice answerDelete.pending", state.status);
         state.status = "loading";
       })
@@ -102,26 +120,6 @@ export const answerSlice = createSlice({
         state.status = "failed";
         state.error = action.error.message;
       })
-
-// Save Favorites
-
-    //      .addCase(saveFavorite.pending, (state) => {
-    //     console.log("DD saveFavorite.pending", state.status);
-    //     state.status = "loading";
-    //   }) 
-    //   .addCase(saveFavorite.fulfilled, (state, action) => {
-    //     console.log("answerSlice saveFavorite.fulfilled", action.payload);
-    //      if (!state.favorites.some(fav => fav.id === action.payload.id)) {
-    //     state.favorites.push(action.payload);
-    //   }
-    //  state.status = "succeeded";
-    //     state.answer = action.payload;
-    //   })
-    //   .addCase(saveFavorite.rejected, (state, action) => {
-    //     console.log("answerSlice saveFavorite.rejected");
-    //     state.status = "failed";
-    //     state.error = action.error.message;
-    //   })
 
           .addCase(updateFavorite.pending, (state, action) => {
             console.log("answerSlice updateFavorite.pending")
@@ -173,5 +171,7 @@ export const answerSlice = createSlice({
     
   },
 });
+
+export const { answerUploadProgress } = answerSlice.actions;
 export default answerSlice.reducer;
 
