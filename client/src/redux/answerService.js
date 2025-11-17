@@ -1,5 +1,4 @@
 import axios from "axios"
-import answerDelete from "../../../server/answers/answerDelete"
 
 const answerService = {
     answerCreate: async (answerForm) => {
