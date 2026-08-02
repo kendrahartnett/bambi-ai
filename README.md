@@ -1,4 +1,4 @@
-
+![Learning exercise](https://img.shields.io/badge/Learning-exercise-yellow)
 # Bambi-AI
 ### Your AI-powered copilot for the web.
 
